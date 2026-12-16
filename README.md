@@ -1,9 +1,4 @@
 # ⛽ PetroPulse — Petrol Pump Management System
-
-\<p align="center">   \<strong>A centralized, real-time dashboard for monitoring and managing petrol pump operations.\</strong> \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/Node.js-18%2B-green?logo=node.js](https://img.shields.io/badge/Node.js-18%2B-green?logo=node.js)" alt="Node.js" />   \<img src="[https://img.shields.io/badge/Express.js-4.x-black?logo=express](https://img.shields.io/badge/Express.js-4.x-black?logo=express)" alt="Express.js" />   \<img src="[https://img.shields.io/badge/MySQL-8.0-blue?logo=mysql](https://img.shields.io/badge/MySQL-8.0-blue?logo=mysql)" alt="MySQL" />   \<img src="[https://img.shields.io/badge/JavaScript-Vanilla-yellow?logo=javascript](https://img.shields.io/badge/JavaScript-Vanilla-yellow?logo=javascript)" alt="JavaScript" />   \<img src="[https://img.shields.io/badge/Status-College%20Project-orange](https://img.shields.io/badge/Status-College%20Project-orange)" alt="Project Status" /> \</p>
-
 ---
 
 ## 📌 Overview
