@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Petrol Pump Management System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2038'/%3E%3Cpath d='M32 10c8 12 14 19 14 28a14 14 0 0 1-28 0c0-9 6-16 14-28z' fill='%23f39a0a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="stripe"><i></i><i></i><i></i></div>
+      <div class="brand-mark"><i></i> Petrol Pump</div>
+      <a class="back" href="index.html">Back to start</a>
+      <nav id="nav" aria-label="Sections"></nav>
+    </aside>
+    <main>
+      <header class="top">
+        <h2 id="title">Overview</h2>
+        <div class="controls">
+          <label>Branch <select id="branch"><option value="">All branches</option></select></label>
+          <span class="who" id="who"></span><button class="btn" id="logout" type="button">Sign out</button>
+          <span class="live" id="live"><span class="dot"></span><span id="livetext">Connecting</span></span>
+        </div>
+      </header>
+      <section id="view" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="toasts" role="status"></div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

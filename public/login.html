@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin login · Petrol Pump Management System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2038'/%3E%3Cpath d='M32 10c8 12 14 19 14 28a14 14 0 0 1-28 0c0-9 6-16 14-28z' fill='%23f39a0a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+  <main class="login-page">
+    <section class="login-art">
+      <div class="stripe"><i></i><i></i><i></i></div>
+      <div class="brand-mark" style="margin-top:.6rem"><i></i> Petrol Pump Management</div>
+      <div>
+        <h1>Welcome back to the back office.</h1>
+        <p>Sign in to see sales, stock, staff and expenses for every branch, live.</p>
+      </div>
+      <div class="fuelkey"><span><i class="fd petrol"></i>Petrol</span><span><i class="fd diesel"></i>Diesel</span><span><i class="fd cng"></i>CNG</span></div>
+    </section>
+    <section class="login-form-wrap">
+      <form class="login-form" id="form" novalidate>
+        <h2>Admin login</h2>
+        <p class="sub">Use the admin account from your .env file.</p>
+        <div class="form-error" id="error" role="alert" hidden></div>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" id="toggle" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <button class="submit" id="submit" type="submit">Sign in</button>
+        <a class="back" href="index.html">Back to the home page</a>
+      </form>
+    </section>
+  </main>
+  <script src="js/login.js"></script>
+</body>
+</html>

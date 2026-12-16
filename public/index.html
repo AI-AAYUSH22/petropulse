@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petrol Pump Management System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2038'/%3E%3Cpath d='M32 10c8 12 14 19 14 28a14 14 0 0 1-28 0c0-9 6-16 14-28z' fill='%23f39a0a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+  <header class="nav">
+    <div class="nav-in">
+      <div class="brand-mark"><i></i> Petrol Pump Management</div>
+      <nav aria-label="Page sections">
+        <a href="#fuels">Fuel stock</a>
+        <a href="#branches">Branches</a>
+        <a href="#people">Workers and admins</a>
+        <a class="btn-login" id="navlogin" href="login.html">Admin login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="hero" aria-label="Welcome">
+    <div class="stripe"><i></i><i></i><i></i></div>
+    <div class="hero-in">
+      <div>
+        <h1>Every litre, accounted for.</h1>
+        <p class="lede">One live view of every tank, pump, sale and expense across your petrol pump branches. When the database changes, this screen changes with it.</p>
+        <p class="now" id="now"></p>
+        <div class="actions">
+          <a class="cta" href="dashboard.html">Open the dashboard</a>
+          <a class="cta ghost" href="#fuels">See live fuel stock</a>
+        </div>
+      </div>
+      <div class="scene-wrap">
+        <div id="scene" role="img" aria-label="3D view of the fuel tanks at every branch, filled to their current level"></div>
+        <div class="legend">
+          <span><i class="fd petrol"></i>Petrol</span><span><i class="fd diesel"></i>Diesel</span><span><i class="fd cng"></i>CNG</span>
+        </div>
+      </div>
+    </div>
+    <div class="hint">Click anywhere here to open the dashboard <span class="live" id="live"><span class="dot"></span><span id="livetext">Connecting</span></span></div>
+  </section>
+
+  <section class="section" id="fuels">
+    <div class="section-in">
+      <h2>Fuel stock across all branches</h2>
+      <p class="sub">Each ring shows how full the tanks are for that fuel, added up over every branch. It moves as soon as stock changes.</p>
+      <div class="gauges" id="gauges"><p class="sub">Reading stock from the database…</p></div>
+    </div>
+  </section>
+
+  <section class="section white" id="branches">
+    <div class="section-in">
+      <h2>Find your branch</h2>
+      <p class="sub">Address, phone number and how many pumps are running right now.</p>
+      <div class="branch-list" id="branchlist"></div>
+    </div>
+  </section>
+
+  <section class="section" id="people">
+    <div class="section-in">
+      <h2>Made for the forecourt and the back office</h2>
+      <div class="roles">
+        <div class="role">
+          <h3>For pump workers</h3>
+          <p class="who-for">No sign-in needed. Everything you need on shift is on this page.</p>
+          <ul>
+            <li>Check the fuel level in every tank before a customer pulls in.</li>
+            <li>A tank turns red below 25%, so you know when to ask for a delivery.</li>
+            <li>See whether each pump at your branch is running.</li>
+            <li>Find your branch’s address and phone number.</li>
+          </ul>
+        </div>
+        <div class="role admin">
+          <h3>For admins and managers</h3>
+          <p class="who-for">Sign in to open the full dashboard.</p>
+          <ul>
+            <li>Track sales, payments, fuel purchases and expenses for every branch, or filter to one.</li>
+            <li>See employees, shifts and customers in one place.</li>
+            <li>Follow maintenance jobs from pending to completed.</li>
+            <li>Watch changed rows light up the moment the database is updated.</li>
+          </ul>
+          <a class="cta" id="rolelogin" href="login.html">Admin login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="in">
+      <div class="brand-mark"><i></i> Petrol Pump Management System</div>
+      <div id="updated">Data comes live from MySQL.</div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
