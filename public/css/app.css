@@ -1,0 +1,156 @@
+/* Petrol Pump Management System: shared styles
+   Palette comes from forecourt signage: deep blue, signal yellow, petrol teal. */
+:root {
+  --deep: #0b2038;
+  --ink: #16293d;
+  --text: #1b2733;
+  --muted: #5d6b7b;
+  --paper: #f1f3f6;
+  --white: #ffffff;
+  --line: #d8dde4;
+  --petrol: #f39a0a;   /* petrol: flame orange */
+  --diesel: #2e7bd0;   /* diesel: deep blue */
+  --cng: #2da866;      /* CNG: green */
+  --yellow: var(--petrol);
+  --teal: var(--diesel);
+  --green: #2c8a58;
+  --red: #c63d2d;
+  --amber: #b86e00;
+  --font-display: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font-family: var(--font-body); color: var(--text); background: var(--paper); font-size: 15px; line-height: 1.5; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.01em; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Dashboard shell ---------- */
+.app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--deep); color: #c5d2df; padding: 1.2rem 0 2rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.side .brand-mark { padding: 0 1.3rem; margin-bottom: 1.4rem; color: #fff; }
+.side .back { display: block; padding: 0 1.3rem; margin: -0.6rem 0 1.2rem; font-size: .8rem; color: #8fa3b8; text-decoration: none; }
+.side .back:hover { color: #fff; }
+.side .grp { margin: 1.1rem 1.3rem .3rem; font-size: .8rem; color: #7f93a8; font-weight: 600; }
+.side a.nav { display: flex; justify-content: space-between; align-items: center; padding: .42rem 1.3rem; color: #c5d2df; text-decoration: none; border-left: 4px solid transparent; font-size: .95rem; }
+.side a.nav:hover { background: rgba(255,255,255,.06); color: #fff; }
+.side a.nav[aria-current="page"] { border-left-color: var(--yellow); background: rgba(255,255,255,.09); color: #fff; font-weight: 600; }
+.side a.nav .cnt { font-size: .78rem; color: #8fa3b8; font-variant-numeric: tabular-nums; }
+
+main { padding: 1.4rem clamp(1rem, 3vw, 2.4rem) 3rem; min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 1.5rem; margin-bottom: 1.4rem; }
+.top h2 { font-size: 1.7rem; font-weight: 800; }
+.controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.controls select { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .6rem; }
+.live { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #8896a5; display: inline-block; }
+.live.on .dot { background: var(--green); box-shadow: 0 0 0 0 rgba(44,138,88,.6); animation: pulse 2s infinite; }
+.live.off .dot { background: var(--red); }
+.landing .live { color: #8fa3b8; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(44,138,88,0); } 100% { box-shadow: 0 0 0 0 rgba(44,138,88,0); } }
+
+/* ---------- Overview ---------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+.kpi { padding: 1rem 1.2rem; border-right: 1px solid var(--line); }
+.kpi:last-child { border-right: 0; }
+.kpi .lbl { color: var(--muted); font-size: .85rem; }
+.kpi .val { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; margin-top: .15rem; font-variant-numeric: tabular-nums; }
+.kpi .sub { color: var(--muted); font-size: .8rem; }
+.kpi.flash .val, .flash-text { animation: flashtext 2.2s ease-out; }
+@keyframes flashtext { 0% { background: rgba(245,184,0,.55); } 100% { background: transparent; } }
+
+.block { margin-top: 1.6rem; }
+.block h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .6rem; }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.6rem; }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+.panel.pad { padding: 1rem 1.2rem; }
+
+.tank-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(0, 2fr) 120px; gap: 1rem; align-items: center; padding: .6rem 1.2rem; border-bottom: 1px solid var(--line); }
+.tank-row:last-child { border-bottom: 0; }
+.tank-row .who b { font-weight: 600; }
+.tank-row .who > span { display: block; color: var(--muted); font-size: .82rem; }
+.bar { height: 14px; background: #e6eaf0; border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--ink); transition: width .9s ease; }
+.bar > i.petrol { background: var(--petrol); }
+.bar > i.diesel { background: var(--diesel); }
+.bar > i.cng { background: var(--cng); }
+.bar > i.low { background: var(--red); }
+.tank-row .amt { text-align: right; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.tank-row .amt small { display: block; color: var(--muted); }
+.tank-row.flash { animation: flashrow 2.4s ease-out; }
+
+.meth { display: grid; grid-template-columns: 90px 1fr auto; gap: .8rem; align-items: center; padding: .45rem 0; font-size: .92rem; }
+.meth .bar > i { background: var(--ink); }
+
+/* ---------- Tables ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin-bottom: .8rem; }
+.toolbar input[type=search] { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: .45rem .7rem; min-width: 16rem; }
+.toolbar .count { color: var(--muted); font-size: .88rem; }
+.tablewrap { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .6rem .9rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td.wide { white-space: normal; min-width: 14rem; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: .84rem; background: #f8f9fb; position: sticky; top: 0; cursor: pointer; user-select: none; }
+th:hover { color: var(--text); }
+th .arr { color: var(--yellow); margin-left: .25rem; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+td.nil { color: #a2adba; }
+tbody tr:hover { background: #fafbfc; }
+tr.row-new { animation: flashrow 4s ease-out; }
+tr.row-changed { animation: flashrow 4s ease-out; }
+@keyframes flashrow { 0% { background: rgba(245,184,0,.5); } 100% { background: transparent; } }
+.pill { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: #e6eaf0; color: var(--ink); }
+.pill.ok { background: #dcf1e4; color: #1d6a40; }
+.pill.warn { background: #fdecc8; color: #8a5200; }
+.pill.bad { background: #f9dcd8; color: #922a1e; }
+.minibar { display: inline-flex; align-items: center; gap: .5rem; }
+.minibar .bar { width: 90px; height: 10px; }
+.empty, .error { padding: 2rem; text-align: center; color: var(--muted); }
+.error { color: var(--red); }
+
+#toasts { position: fixed; right: 1.2rem; bottom: 1.2rem; display: flex; flex-direction: column; gap: .5rem; z-index: 50; }
+.toast { background: var(--deep); color: #fff; border-left: 5px solid var(--yellow); padding: .65rem 1rem; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.25); font-size: .9rem; animation: toastin .25s ease-out; }
+@keyframes toastin { from { transform: translateY(8px); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; display: flex; flex-wrap: wrap; align-items: center; padding: .8rem .5rem; gap: .2rem; }
+  .side .brand-mark, .side .back { width: 100%; margin: 0 0 .4rem; }
+  .side .grp { display: none; }
+  .side a.nav { border-left: 0; border-bottom: 3px solid transparent; padding: .35rem .7rem; gap: .4rem; }
+  .side a.nav[aria-current="page"] { border-bottom-color: var(--yellow); }
+  .two { grid-template-columns: 1fr; }
+  .tank-row { grid-template-columns: 1fr; gap: .35rem; }
+  .tank-row .amt { text-align: left; }
+  .kpi { border-bottom: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Shared bits ---------- */
+.brand-mark { display: flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-weight: 700; font-size: .98rem; }
+.brand-mark i { width: 14px; height: 20px; background: var(--petrol); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; display: inline-block; }
+.stripe { display: flex; height: 5px; }
+.stripe i { flex: 1; }
+.stripe i:nth-child(1) { background: var(--petrol); }
+.stripe i:nth-child(2) { background: var(--diesel); }
+.stripe i:nth-child(3) { background: var(--cng); }
+.fuel { display: inline-flex; align-items: center; gap: .45rem; font-weight: 500; }
+.fd { width: 10px; height: 10px; border-radius: 50%; background: #8896a5; display: inline-block; flex: none; }
+.fd.petrol { background: var(--petrol); } .fd.diesel { background: var(--diesel); } .fd.cng { background: var(--cng); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid var(--line); background: var(--white); color: var(--text);
+  border-radius: 6px; padding: .4rem .8rem; cursor: pointer; text-decoration: none; font-size: .9rem; }
+.btn:hover { border-color: #aab4c0; }
+.who { font-size: .88rem; color: var(--muted); }
+.side .stripe { margin: -1.2rem 0 1.2rem; }
+
+.split { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: #e6eaf0; }
+.split i { display: block; height: 100%; transition: width .9s ease; }
+.split i.petrol { background: var(--petrol); } .split i.diesel { background: var(--diesel); } .split i.cng { background: var(--cng); }
+.fuelrow { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; padding: .35rem 0; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.fuelrow span:nth-child(n+2) { text-align: right; }
+.panel + .panel { margin-top: 1rem; }
