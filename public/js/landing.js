@@ -74,17 +74,24 @@
       if (!r.ok) throw new Error(d.error || r.statusText);
       if (scene) scene.update(d.tanks); else flat(d.tanks);
       paintGauges(d.fuels); paintBranches(d.branches); paintNow(d.totals);
+<<<<<<< HEAD
       $('updated').textContent = 'Connected to MySQL · Last refreshed at ' + new Date().toLocaleTimeString('en-IN');
       setLive(true, 'Auto-refresh · connected');
     } catch (e) {
       $('now').textContent = 'Can’t reach the database. Check the hosted database connection and reload.';
       setLive(false, 'Database unavailable');
+=======
+      $('updated').textContent = 'Data comes live from MySQL. Last refreshed at ' + new Date().toLocaleTimeString('en-IN');
+    } catch (e) {
+      $('now').textContent = 'Can’t reach the database yet. Check your .env settings and reload.';
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
       $('gauges').innerHTML = '<p class="sub">Live stock will appear here once the database is connected.</p>';
       loaded = false;
     }
   }
   let loaded = true;
 
+<<<<<<< HEAD
   /* ---------- serverless-friendly auto refresh ---------- */
   function setLive(on, text) {
     $('live').className = 'live ' + (on ? 'on' : 'off');
@@ -96,4 +103,20 @@
     if (document.visibilityState === 'visible') load();
   }, 10000);
 
+=======
+  /* ---------- live updates ---------- */
+  function setLive(on, text) { $('live').className = 'live ' + (on ? 'on' : 'off'); $('livetext').textContent = text; }
+  load();
+  const es = new EventSource('/api/events');
+  es.addEventListener('tick', e => {
+    const { db } = JSON.parse(e.data);
+    setLive(db, db ? 'Live from MySQL' : 'Database offline');
+    if (db && !loaded) { loaded = true; load(); }
+  });
+  es.addEventListener('change', e => {
+    const t = JSON.parse(e.data).tables;
+    if (t.some(n => ['fuel_tanks', 'fuel_pumps', 'branches', 'fuel_types'].includes(n))) load();
+  });
+  es.onerror = () => setLive(false, 'Reconnecting…');
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
 })();

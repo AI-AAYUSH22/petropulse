@@ -6,9 +6,13 @@
   "scripts": {
     "start": "node server.js"
   },
+<<<<<<< HEAD
   "engines": {
     "node": ">=20"
   },
+=======
+  "engines": { "node": ">=18" },
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.19.2",

@@ -5,6 +5,10 @@ const crypto = require('crypto');
 const mysql = require('mysql2/promise');
 
 const PORT = Number(process.env.PORT || 3000);
+<<<<<<< HEAD
+=======
+const POLL_MS = Math.max(500, Number(process.env.POLL_MS || 2000));
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
 const DB_NAME = process.env.DB_NAME || 'petrol_pump_management';
 
 const pool = mysql.createPool({
@@ -14,6 +18,7 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || '',
   database: DB_NAME,
   waitForConnections: true,
+<<<<<<< HEAD
   connectionLimit: Number(process.env.DB_CONNECTION_LIMIT || 3),
   queueLimit: 0,
   connectTimeout: 10000,
@@ -21,6 +26,11 @@ const pool = mysql.createPool({
   dateStrings: true,
   decimalNumbers: true,
   ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: true } } : {})
+=======
+  connectionLimit: 8,
+  dateStrings: true,      // keep DATE/TIME/DATETIME as plain strings (no timezone shifts)
+  decimalNumbers: true    // DECIMAL columns come back as numbers
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
 });
 
 /* ------------------------------------------------------------------ *
@@ -192,6 +202,7 @@ const NUM = v => (v === null || v === undefined ? 0 : Number(v));
 
 /* ------------------------------------------------------------------ */
 
+<<<<<<< HEAD
 /* Serverless-compatible authentication using an HMAC-signed cookie. */
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
@@ -199,11 +210,28 @@ const SESSION_SECRET = process.env.SESSION_SECRET || '';
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const failures = new Map(); // Best-effort per-instance throttling.
 
+=======
+/* ------------------------------------------------------------------ *
+ *  Admin login. One admin account, set in .env (ADMIN_USER / ADMIN_PASSWORD).
+ *  Sessions live in memory (restarting the server signs everyone out).
+ *  Public: landing page, login page, live tank levels, change events.
+ *  Protected: all dashboard data.
+ * ------------------------------------------------------------------ */
+const ADMIN_USER = process.env.ADMIN_USER || 'admin';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+if (!process.env.ADMIN_PASSWORD) {
+  console.warn('WARNING: ADMIN_PASSWORD is not set in .env, using the default "admin123". Change it before sharing this project.');
+}
+const SESSION_MS = 8 * 60 * 60 * 1000;
+const sessions = new Map();          // token -> { user, exp }
+const failures = new Map();          // ip -> { n, until }
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
 const sameText = (a, b) => {
   const ha = crypto.createHash('sha256').update(String(a)).digest();
   const hb = crypto.createHash('sha256').update(String(b)).digest();
   return crypto.timingSafeEqual(ha, hb);
 };
+<<<<<<< HEAD
 
 function signSession(payload) {
   return crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
@@ -236,10 +264,20 @@ function getSession(req) {
   }
 }
 
+=======
+function getSession(req) {
+  const m = /(?:^|;\s*)pp_session=([a-f0-9]+)/.exec(req.headers.cookie || '');
+  const s = m && sessions.get(m[1]);
+  if (!s) return null;
+  if (s.exp < Date.now()) { sessions.delete(m[1]); return null; }
+  return { token: m[1], user: s.user };
+}
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
 const requireAuth = (req, res, next) =>
   getSession(req) ? next() : res.status(401).json({ error: 'Please sign in' });
 
 const app = express();
+<<<<<<< HEAD
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '32kb' }));
 // Vercel serves public/ assets through its CDN; this is for local development.
@@ -248,10 +286,23 @@ app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] })
 const wrap = fn => (req, res) => fn(req, res).catch(err => {
   console.error('API request failed:', err);
   if (!res.headersSent) res.status(500).json({ error: 'Internal server error' });
+=======
+app.use(express.json());
+
+// Keep the dashboard page itself behind the login
+app.get(['/dashboard', '/dashboard.html'], (req, res, next) =>
+  getSession(req) ? next() : res.redirect('/login.html?next=dashboard.html'));
+app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
+
+const wrap = fn => (req, res) => fn(req, res).catch(err => {
+  console.error(err.message);
+  res.status(500).json({ error: err.message });
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
 });
 
 
 app.post('/api/login', (req, res) => {
+<<<<<<< HEAD
   if (!ADMIN_PASSWORD || !SESSION_SECRET) {
     return res.status(503).json({
       error: 'Authentication is not configured. Set ADMIN_PASSWORD and SESSION_SECRET in the deployment environment.'
@@ -296,6 +347,35 @@ app.post('/api/logout', (req, res) => {
 app.get('/api/me', (req, res) => {
   const session = getSession(req);
   session ? res.json({ user: session.user }) : res.status(401).json({ error: 'Please sign in' });
+=======
+  const f = failures.get(req.ip) || { n: 0, until: 0 };
+  if (f.until > Date.now()) {
+    return res.status(429).json({ error: `Too many attempts. Try again in ${Math.ceil((f.until - Date.now()) / 1000)} seconds.` });
+  }
+  const { username = '', password = '' } = req.body || {};
+  const ok = Boolean(sameText(username, ADMIN_USER) & sameText(password, ADMIN_PASSWORD));
+  if (!ok) {
+    f.n += 1;
+    if (f.n >= 5) { f.until = Date.now() + 60 * 1000; f.n = 0; }
+    failures.set(req.ip, f);
+    return res.status(401).json({ error: 'Wrong username or password.' });
+  }
+  failures.delete(req.ip);
+  const token = crypto.randomBytes(24).toString('hex');
+  sessions.set(token, { user: ADMIN_USER, exp: Date.now() + SESSION_MS });
+  res.setHeader('Set-Cookie', `pp_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_MS / 1000}`);
+  res.json({ ok: true, user: ADMIN_USER });
+});
+app.post('/api/logout', (req, res) => {
+  const s = getSession(req);
+  if (s) sessions.delete(s.token);
+  res.setHeader('Set-Cookie', 'pp_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0');
+  res.json({ ok: true });
+});
+app.get('/api/me', (req, res) => {
+  const s = getSession(req);
+  s ? res.json({ user: s.user }) : res.status(401).json({ error: 'Please sign in' });
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
 });
 
 // Public, safe-to-show data for the landing page (stock, pumps, branch contact details)
@@ -411,6 +491,7 @@ app.get('/api/summary', wrap(async (req, res) => {
   });
 }));
 
+<<<<<<< HEAD
 /* Vercel runs this Express app as a Function. No permanent poll/SSE loop. */
 module.exports = app;
 
@@ -423,3 +504,65 @@ if (require.main === module) {
     }
   });
 }
+=======
+/* ------------------------------------------------------------------ *
+ *  Real time: the server checks every table with CHECKSUM TABLE every
+ *  POLL_MS. When a checksum changes (insert, update or delete, from any
+ *  program or from the MySQL command line) it pushes an event to every
+ *  open browser over Server-Sent Events.
+ * ------------------------------------------------------------------ */
+const clients = new Set();
+const lastSum = {};
+let dbOnline = null;
+
+function send(event, data) {
+  const msg = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+  for (const res of clients) res.write(msg);
+}
+
+app.get('/api/events', (req, res) => {
+  res.set({
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no'
+  });
+  res.flushHeaders();
+  res.write('retry: 2000\n\n');
+  res.write(`event: tick\ndata: ${JSON.stringify({ db: dbOnline !== false, at: Date.now() })}\n\n`);
+  clients.add(res);
+  req.on('close', () => clients.delete(res));
+});
+
+async function poll() {
+  try {
+    const [rows] = await pool.query('CHECKSUM TABLE ' + TABLE_NAMES.map(n => `\`${n}\``).join(', '));
+    const changed = [];
+    for (const r of rows) {
+      const name = String(r.Table).split('.').pop();
+      const sum = String(r.Checksum);
+      if (lastSum[name] !== undefined && lastSum[name] !== sum) changed.push(name);
+      lastSum[name] = sum;
+    }
+    if (dbOnline === false) console.log('Database reachable again');
+    dbOnline = true;
+    if (changed.length) {
+      console.log('Changed:', changed.join(', '));
+      send('change', { tables: changed, at: Date.now() });
+    }
+    send('tick', { db: true, at: Date.now() });
+  } catch (err) {
+    if (dbOnline !== false) console.error('Database error:', err.message);
+    dbOnline = false;
+    send('tick', { db: false, at: Date.now() });
+  } finally {
+    setTimeout(poll, POLL_MS);
+  }
+}
+
+app.listen(PORT, () => {
+  console.log(`Petrol Pump dashboard running at http://localhost:${PORT}`);
+  console.log(`Watching database "${DB_NAME}" every ${POLL_MS} ms`);
+  poll();
+});
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315

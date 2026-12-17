@@ -206,6 +206,7 @@
     });
   }
 
+<<<<<<< HEAD
   /* ---------- serverless-friendly auto refresh ---------- */
   function connect() {
     let busy = false;
@@ -231,6 +232,25 @@
 
     setLive(true, 'Auto-refresh enabled');
     window.setInterval(poll, 5000);
+=======
+  /* ---------- real time ---------- */
+  function connect() {
+    const es = new EventSource('/api/events');
+    es.addEventListener('tick', e => {
+      const { db } = JSON.parse(e.data);
+      setLive(db, db ? `Live, checked ${stamp()}` : 'Database offline');
+      if (db && state.dbUp === false) { refreshCounts(); loadView(true); }   // recovered
+      state.dbUp = db;
+    });
+    es.addEventListener('change', e => {
+      const { tables } = JSON.parse(e.data);
+      refreshCounts();
+      if (state.view === 'overview') { loadView(true); toast('Database updated: ' + tables.map(n => (state.tables.find(t => t.name === n) || { label: n }).label).join(', ')); }
+      else if (tables.includes(state.view)) loadView(true);
+      else if (tables.some(n => state.cache[n])) Object.keys(state.cache).forEach(n => { if (tables.includes(n)) delete state.cache[n]; });
+    });
+    es.onerror = () => setLive(false, 'Reconnecting…');
+>>>>>>> af7d0a8d2e19d2d42d3469324e7149973f71d315
   }
 
   /* ---------- start ---------- */
